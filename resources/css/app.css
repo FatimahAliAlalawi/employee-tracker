@@ -1,0 +1,226 @@
+/*
+ * نظام التصميم — منقول من shadcn/ui (الثيم Neutral) إلى Tailwind CSS 4 + Blade.
+ * - المتغيرات (tokens) في :root و .dark مطابقة لأسماء shadcn: background, card, primary, muted, accent, destructive, border, input, ring, sidebar...
+ * - أضفنا success / warning / info لحالات المهام والطلبات.
+ * - الكلاسات الجاهزة (.btn, .input, .card, .badge ...) تحاكي مكونات shadcn وتُستخدم داخل resources/views/components/ui.
+ * لتغيير اللون الأساسي للنظام عدّل --primary و --primary-foreground فقط.
+ */
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source "../**/*.blade.php";
+@source "../**/*.js";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * ===== هوية معهد الرواد =====
+ * الألوان مستخرجة من شعار المعهد (عيّنات مباشرة من ملف الشعار):
+ *   نيلي (الرأس وحرف A)   #34229C  → oklch(0.369 0.184 279)  = primary (اللون الأساسي)
+ *   أزرق (حرف N)          #4D79D8  → oklch(0.592 0.153 264)  = info / chart-2
+ *   أزرق فاتح (الشريط)    #5590EC  → oklch(0.656 0.151 259)  = ring / chart-4
+ *   بنفسجي (حرف T)        #5730A5  → oklch(0.429 0.176 293)  = chart-3
+ *   بنفسجي غامق (النجمة)  #3C015F  → oklch(0.282 0.144 307)  = chart-5
+ * الرماديات مائلة قليلاً للنيلي (hue 280) لتنسجم مع الهوية.
+ * التدرج --brand-gradient يحاكي تدرج كلمة ANT في الشعار (نيلي ← أزرق ← بنفسجي).
+ */
+:root {
+    --radius: 0.625rem;
+    --brand-gradient: linear-gradient(135deg, #34229c 0%, #4d79d8 55%, #5730a5 100%);
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.2 0.04 280);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.2 0.04 280);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.2 0.04 280);
+    --primary: oklch(0.369 0.184 279.1);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.965 0.015 280);
+    --secondary-foreground: oklch(0.32 0.14 280);
+    --muted: oklch(0.968 0.008 280);
+    --muted-foreground: oklch(0.52 0.03 280);
+    --accent: oklch(0.955 0.025 275);
+    --accent-foreground: oklch(0.32 0.16 279);
+    --destructive: oklch(0.577 0.245 27.325);
+    --border: oklch(0.915 0.012 280);
+    --input: oklch(0.905 0.015 280);
+    --ring: oklch(0.656 0.151 259);
+    --success: oklch(0.6 0.15 155);
+    --warning: oklch(0.75 0.16 70);
+    /* أزرق الشعار أُغمق قليلاً للنصوص (تباين ≥ 4.5:1 حسب WCAG)؛ الرسوم تستخدم اللون الأصلي chart-2 */
+    --info: oklch(0.5 0.16 265);
+    --chart-1: oklch(0.369 0.184 279.1);
+    --chart-2: oklch(0.592 0.153 263.7);
+    --chart-3: oklch(0.429 0.176 292.7);
+    --chart-4: oklch(0.656 0.151 259);
+    --chart-5: oklch(0.282 0.144 306.5);
+    --sidebar: oklch(0.982 0.01 280);
+    --sidebar-foreground: oklch(0.22 0.05 280);
+    --sidebar-primary: oklch(0.369 0.184 279.1);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.94 0.035 278);
+    --sidebar-accent-foreground: oklch(0.33 0.17 279);
+    --sidebar-border: oklch(0.915 0.015 280);
+}
+
+.dark {
+    --background: oklch(0.165 0.025 282);
+    --foreground: oklch(0.97 0.008 280);
+    --card: oklch(0.205 0.03 282);
+    --card-foreground: oklch(0.97 0.008 280);
+    --popover: oklch(0.205 0.03 282);
+    --popover-foreground: oklch(0.97 0.008 280);
+    --primary: oklch(0.72 0.13 268);
+    --primary-foreground: oklch(0.18 0.06 280);
+    --secondary: oklch(0.28 0.04 282);
+    --secondary-foreground: oklch(0.97 0.008 280);
+    --muted: oklch(0.27 0.035 282);
+    --muted-foreground: oklch(0.72 0.03 280);
+    --accent: oklch(0.29 0.06 280);
+    --accent-foreground: oklch(0.97 0.008 280);
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.656 0.151 259);
+    --success: oklch(0.7 0.15 155);
+    --warning: oklch(0.8 0.15 75);
+    --info: oklch(0.7 0.13 262);
+    --chart-1: oklch(0.72 0.13 268);
+    --chart-2: oklch(0.656 0.151 259);
+    --chart-3: oklch(0.62 0.17 293);
+    --chart-4: oklch(0.8 0.09 255);
+    --chart-5: oklch(0.55 0.18 307);
+    --sidebar: oklch(0.19 0.03 282);
+    --sidebar-foreground: oklch(0.97 0.008 280);
+    --sidebar-primary: oklch(0.72 0.13 268);
+    --sidebar-primary-foreground: oklch(0.18 0.06 280);
+    --sidebar-accent: oklch(0.28 0.06 280);
+    --sidebar-accent-foreground: oklch(0.97 0.008 280);
+    --sidebar-border: oklch(1 0 0 / 10%);
+}
+
+@theme inline {
+    --font-sans: 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif;
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-success: var(--success);
+    --color-warning: var(--warning);
+    --color-info: var(--info);
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+}
+
+@layer base {
+    * { @apply border-border outline-ring/50; }
+    body { @apply bg-background text-foreground antialiased; }
+    [x-cloak] { display: none !important; }
+}
+
+/* ===== مكونات بنمط shadcn ===== */
+@layer components {
+    /* Button */
+    .btn { @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all h-9 px-4 py-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&_svg]:size-4 [&_svg]:shrink-0; }
+    .btn-default { @apply bg-primary text-primary-foreground shadow-xs hover:bg-primary/90; }
+    .btn-secondary { @apply bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary/80; }
+    .btn-outline { @apply border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50; }
+    .btn-ghost { @apply hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50; }
+    .btn-destructive { @apply bg-destructive text-white shadow-xs hover:bg-destructive/90; }
+    .btn-link { @apply text-primary underline-offset-4 hover:underline; }
+    .btn-sm { @apply h-8 rounded-md gap-1.5 px-3; }
+    .btn-lg { @apply h-10 rounded-md px-6; }
+    .btn-icon { @apply size-9 p-0; }
+
+    /* Input / Textarea / Select */
+    /* ملاحظة: Tailwind 4 لا يسمح بـ @apply لكلاس مخصص، لذا input و textarea يتشاركان نفس القاعدة */
+    .input, .textarea { @apply flex h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none placeholder:text-muted-foreground disabled:opacity-50 md:text-sm dark:bg-input/30 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 file:border-0 file:bg-transparent file:text-sm file:font-medium; }
+    .textarea { @apply h-auto min-h-20 py-2; }
+    .label { @apply flex items-center gap-2 text-sm leading-none font-medium select-none; }
+    .checkbox { @apply size-4 shrink-0 rounded-[4px] border border-input accent-primary; }
+
+    /* Card */
+    /* min-w-0 يمنع النصوص الطويلة من توسيع أعمدة الـ grid وإحداث تمرير أفقي */
+    .card { @apply bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm min-w-0; }
+    .card-header { @apply grid auto-rows-min items-start gap-1.5 px-6; }
+    .card-title { @apply leading-none font-semibold; }
+    .card-description { @apply text-muted-foreground text-sm; }
+    .card-content { @apply px-6; }
+    /* عناصر الـ grid داخل البطاقة تتقلص مع النص (يسمح لـ truncate بالعمل ويمنع التمرير الأفقي) */
+    .card-content > * { min-width: 0; }
+    .card-footer { @apply flex items-center px-6; }
+
+    /* Badge */
+    .badge { @apply inline-flex items-center justify-center rounded-md border px-2 py-0.5 text-xs font-medium w-fit whitespace-nowrap shrink-0 gap-1 [&>svg]:size-3; }
+    .badge-default { @apply border-transparent bg-primary text-primary-foreground; }
+    .badge-secondary { @apply border-transparent bg-secondary text-secondary-foreground; }
+    .badge-outline { @apply text-foreground; }
+    .badge-destructive { @apply border-transparent bg-destructive/15 text-destructive; }
+    .badge-success { @apply border-transparent bg-success/15 text-success; }
+    .badge-warning { @apply border-transparent bg-warning/20 text-amber-700 dark:text-warning; }
+    .badge-info { @apply border-transparent bg-info/15 text-info; }
+
+    /* Table */
+    .table-wrap { @apply relative w-full overflow-x-auto; }
+    .table { @apply w-full caption-bottom text-sm; }
+    .table thead tr { @apply border-b; }
+    .table th { @apply text-muted-foreground h-10 px-3 text-start align-middle font-medium whitespace-nowrap; }
+    .table td { @apply p-3 align-middle; }
+    .table tbody tr { @apply border-b transition-colors hover:bg-muted/50 last:border-0; }
+
+    /* Alert */
+    .alert { @apply relative w-full rounded-lg border px-4 py-3 text-sm flex gap-3 items-start; }
+    .alert-destructive { @apply text-destructive bg-destructive/5 border-destructive/30; }
+    .alert-success { @apply text-success bg-success/5 border-success/30; }
+
+    /* Progress */
+    .progress { @apply bg-primary/15 relative h-2 w-full overflow-hidden rounded-full; }
+    .progress > span { @apply bg-primary block h-full transition-all; }
+
+    /* Tabs (روابط) */
+    .tabs { @apply bg-muted text-muted-foreground inline-flex h-9 w-fit items-center justify-center rounded-lg p-[3px]; }
+    .tab { @apply inline-flex h-full items-center justify-center gap-1.5 rounded-md px-3 text-sm font-medium whitespace-nowrap transition hover:text-foreground; }
+    .tab-active { @apply bg-background text-foreground shadow-sm dark:bg-input/30; }
+
+    /* Sidebar */
+    .side-link { @apply flex items-center gap-2 rounded-md px-2 h-8 text-sm text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground transition [&_svg]:size-4 [&_svg]:shrink-0; }
+    .side-link-active { @apply bg-sidebar-accent text-sidebar-accent-foreground font-medium; }
+    .side-group { @apply px-2 pt-4 pb-1 text-xs font-medium text-sidebar-foreground/60; }
+
+    /* مربع الشعار بتدرج هوية المعهد (القائمة الجانبية، صفحة الدخول) */
+    .brand-tile { background: var(--brand-gradient); @apply text-white shadow-sm; }
+    /* المؤشر النشط في القائمة الجانبية: خط بلون الهوية على الطرف */
+    .side-link-active { box-shadow: inset -3px 0 0 var(--sidebar-primary); }
+
+    .muted { @apply text-sm text-muted-foreground; }
+    .kbd { @apply bg-muted text-muted-foreground pointer-events-none inline-flex h-5 items-center gap-1 rounded-sm px-1 font-sans text-xs font-medium select-none; }
+}

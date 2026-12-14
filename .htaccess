@@ -1,0 +1,15 @@
+# =====================================================================
+#  للاستضافات المشتركة (cPanel) التي لا تسمح بتغيير جذر الموقع إلى مجلد public:
+#  يحوّل كل الطلبات إلى public/ ويمنع الوصول المباشر لملفات المشروع (.env وغيرها).
+#  إذا كان جذر الموقع (Document Root) يشير إلى public مباشرة فهذا الملف لا يُستخدم.
+# =====================================================================
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(\.env|\.git|composer\.(json|lock)|artisan|package(-lock)?\.json)$ - [F,L]
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
